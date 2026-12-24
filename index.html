@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+  <title>ANAYA AI</title>
+  <style>
+    body {
+      background: #101724;
+      color: white;
+      font-family: sans-serif;
+      padding: 20px;
+    }
+    input, button {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 14px;
+      margin-top: 10px;
+      border: 0;
+      border-radius: 12px;
+      font-size: 16px;
+    }
+    button { background: #91caff; }
+    #reply {
+      background: #23334a;
+      padding: 16px;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <h1>ANAYA AI</h1>
+  <p id="reply">Hey! Main ANAYA hoon.</p>
+  <input id="message" placeholder="Apni baat likho">
+  <button id="send">Send</button>
+  <button id="speak">Reply suno</button>
+  <button id="stop">Stop voice</button>
+  <p id="status"></p>
+  <script>
+    const reply = document.getElementById("reply");
+    const input = document.getElementById("message");
+    const status = document.getElementById("status");
+
+    document.getElementById("send").onclick = () => {
+      const msg = input.value.trim().toLowerCase();
+      if (!msg) return;
+      if (msg.includes("hello") || msg.includes("hey")) {
+        reply.textContent = "Hey! Aaj kya kar rahe ho?";
+      } else {
+        reply.textContent =
+          "Abhi main basic demo hoon. Hello likhkar dekho!";
+      }
+      input.value = "";
+    };
+
+    document.getElementById("speak").onclick = () => {
+      if (!("speechSynthesis" in window)) {
+        status.textContent = "Voice supported nahi hai.";
+        return;
+      }
+      speechSynthesis.cancel();
+      const voice = new SpeechSynthesisUtterance(reply.textContent);
+      voice.lang = "hi-IN";
+      voice.onerror = () => status.textContent = "Voice error";
+      voice.onend = () => status.textContent = "";
+      status.textContent = "Speaking...";
+      speechSynthesis.speak(voice);
+    };
+
+    document.getElementById("stop").onclick = () => {
+      if ("speechSynthesis" in window) speechSynthesis.cancel();
+      status.textContent = "Stopped";
+    };
+  </script>
+</body>
+</html>
