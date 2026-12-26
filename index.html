@@ -73,5 +73,38 @@
       status.textContent = "Stopped";
     };
   </script>
+  <button id="mic">Mic se bolo</button>
+<script>
+const SpeechRec = window.SpeechRecognition ||
+                  window.webkitSpeechRecognition;
+const mic = document.getElementById("mic");
+
+if (!SpeechRec) {
+  mic.disabled = true;
+  mic.textContent = "Mic supported nahi hai";
+} else {
+  const rec = new SpeechRec();
+  rec.lang = "hi-IN";
+  rec.interimResults = false;
+
+  mic.onclick = () => {
+    try { rec.start(); } catch (e) {}
+  };
+  rec.onstart = () => {
+    mic.textContent = "Sun rahi hoon...";
+  };
+  rec.onresult = (e) => {
+    document.getElementById("message").value =
+      e.results[0][0].transcript;
+  };
+  rec.onerror = (e) => {
+    document.getElementById("status").textContent =
+      "Mic error: " + e.error;
+  };
+  rec.onend = () => {
+    mic.textContent = "Mic se bolo";
+  };
+}
+</script>
 </body>
 </html>
